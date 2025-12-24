@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free eBook Generator for Affiliate Marketers | Create High-Converting PDFs</title>
+    <meta name="description" content="Generate high-converting affiliate eBooks in minutes for free. The ultimate tool for marketers to build leads and sales.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #4F46E5; /* Indigo 600 */
+            --primary-dark: #4338ca;
+            --secondary: #10B981; /* Emerald 500 */
+            --dark: #111827;
+            --gray: #6B7280;
+            --light: #F3F4F6;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 0.5rem;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background-color: #F8FAFC;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button, input, select, textarea { font-family: inherit; }
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 8px -1px rgba(79, 70, 229, 0.4);
+        }
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            border: 1px solid #E5E7EB;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #F9FAFB;
+        }
+        .btn-success {
+            background: var(--secondary);
+            color: white;
+        }
+        .section-padding { padding: 4rem 0; }
+        .text-center { text-align: center; }
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* --- HEADER --- */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid #E5E7EB;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .nav_wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        /* --- HERO --- */
+        .hero {
+            background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.1) 0%, transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+            padding: 6rem 0 4rem;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: -webkit-linear-gradient(315deg, #111827 0%, #4F46E5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+        /* --- FEATURES --- */
+        .features { background: var(--white); }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .feature-card {
+            padding: 2rem;
+            background: #F8FAFC;
+            border-radius: 1rem;
+            border: 1px solid #F1F5F9;
+            transition: 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: #E2E8F0;
+        }
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: #EEF2FF;
+            border-radius: 12px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .feature-card h3 { margin-bottom: 0.75rem; font-size: 1.25rem; }
+        .feature-card p { color: var(--gray); font-size: 0.95rem; }
+        /* --- GENERATOR APP --- */
+        .app-section {
+            min-height: 80vh;
+            padding: 3rem 0;
+        }
+        .generator-card {
+            background: var(--white);
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid #E5E7EB;
+            display: flex;
+            flex-direction: column;
+        }
+        .app-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #E5E7EB;
+            background: #FAFAFA;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .app-body {
+            padding: 2rem;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.25rem; }
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+            font-size: 0.9rem;
+        }
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #D1D5DB;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        /* --- LOADING STATE --- */
+        .loading-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 0;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #E5E7EB;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1.5rem;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        /* --- OUTPUT --- */
+        .output-container {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 2rem;
+            height: 100%;
+        }
+        .preview-pane {
+            background: #F9FAFB;
+            border: 1px solid #E5E7EB;
+            border-radius: var(--radius);
+            padding: 2rem;
+            height: 600px;
+            overflow-y: auto;
+            font-family: 'Georgia', serif;
+            color: #333;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+        .preview-pane h1 { font-family: 'Inter', sans-serif; color: var(--primary); margin-bottom: 0.5rem; }
+        .preview-pane h2 { font-family: 'Inter', sans-serif; color: #111827; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #E5E7EB; padding-bottom: 0.5rem;}
+        .preview-pane .subtitle { color: #666; font-size: 1.2rem; margin-bottom: 2rem; font-style: italic; }
+        .preview-pane .cta-box {
+            background: #EEF2FF;
+            border: 1px dashed var(--primary);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+        }
+        .preview-pane .cta-btn {
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.3rem;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        .sidebar-tools {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .tool-card {
+            background: white;
+            padding: 1rem;
+            border-radius: var(--radius);
+            border: 1px solid #E5E7EB;
+        }
+        
+        .tool-card h4 { font-size: 0.9rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+        .upsell-box {
+            background: #ECFDF5;
+            border: 1px solid #10B981;
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-top: 1rem;
+        }
+        .upsell-box p { font-size: 0.9rem; margin-bottom: 0.5rem; color: #065F46; }
+        .upsell-box a { color: #059669; font-weight: bold; text-decoration: underline; }
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        .modal-card {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            transform: translateY(20px);
+            transition: 0.3s;
+            text-align: center;
+            position: relative;
+        }
+        .modal-overlay.active .modal-card { transform: translateY(0); }
+        .close-modal {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #9CA3AF;
+        }
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            opacity: 0.7;
+        }
+        .badge { font-size: 0.75rem; color: #6B7280; display: flex; align-items: center; gap: 0.25rem; }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container nav_wrapper">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                AffiliateBook<span style="color:var(--dark)">Gen</span>
+            </a>
+            <nav style="display:flex; gap: 2rem; align-items: center;">
+                <a href="#" style="font-size: 0.9rem; font-weight: 500;">How it Works</a>
+                <a href="#" style="font-size: 0.9rem; font-weight: 500;">Features</a>
+                <button onclick="showPage('generator')" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Create eBook</button>
+            </nav>
+        </div>
+    </header>
+    <!-- PAGE: HOME -->
+    <main id="home-page">
+        <!-- HERO -->
+        <section class="hero text-center">
+            <div class="container">
+                <span style="background: #EEF2FF; color: var(--primary); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.875rem; font-weight: 600; margin-bottom: 1.5rem; display: inline-block;">100% Free Tool for Marketers</span>
+                <h1 class="fade-in">Create High-Converting<br>Affiliate eBooks in Minutes</h1>
+                <p class="fade-in">Stop wasting hours writing. Generate professional, SEO-optimized PDF lead magnets that grow your email list and drive affiliate commissions.</p>
+                <div class="fade-in" style="display: flex; justify-content: center; gap: 1rem;">
+                    <button onclick="showPage('generator')" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Generate Free eBook Now</button>
+                    <button class="btn btn-secondary">View Sample</button>
+                </div>
+                <div style="margin-top: 3rem; display: flex; justify-content: center; gap: 2rem; color: var(--gray); font-size: 0.9rem;">
+                    <span>✓ No Signup Required</span>
+                    <span>✓ SEO Optimized</span>
+                    <span>✓ Instant Download</span>
+                </div>
+            </div>
+        </section>
+        <!-- FEATURES -->
+        <section class="section-padding features">
+            <div class="container">
+                <div class="text-center" style="max-width: 700px; margin: 0 auto;">
+                    <h2 style="font-size: 2.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--dark);">How It Works</h2>
+                    <p style="color: var(--gray);">Three simple steps to your finished digital asset.</p>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">✨</div>
+                        <h3>1. Enter Topic</h3>
+                        <p>Simply type your keywords or niche. Our system structures a perfect outline targeting your specific audience.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔗</div>
+                        <h3>2. Add Links</h3>
+                        <p>Plug in your affiliate links using our smart placeholders. We naturally weave them into the content.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h3>3. Download & Profit</h3>
+                        <p>Get a formatted, ready-to-publish eBook. Use it as a lead magnet or sell it directly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- TESTIMONIALS MOCKUP -->
+        <section class="section-padding" style="background: #F8FAFC; border-top: 1px solid #E5E7EB;">
+            <div class="container text-center">
+                <div style="max-width: 800px; margin: 0 auto; background: white; padding: 3rem; border-radius: 1rem; box-shadow: var(--shadow-sm);">
+                    <p style="font-size: 1.25rem; color: #4B5563; font-style: italic; margin-bottom: 1.5rem;">"I generated a 10-chapter guide on 'Crypto Investing' in under 2 minutes. The affiliate/link integration is genius. It's essentially free money."</p>
+                    <div style="font-weight: 700;">Sarah Jenkins</div>
+                    <div style="color: var(--primary); font-size: 0.9rem;">Affiliate Specialist</div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- PAGE: GENERATOR -->
+    <main id="generator-page" class="hidden section-padding" style="background: #F3F4F6;">
+        <div class="container">
+            <div class="generator-card app-section">
+                <!-- APP HEADER -->
+                <div class="app-header">
+                    <div>
+                        <h2 style="font-size: 1.5rem; font-weight: 700;">eBook Generator</h2>
+                        <span style="color: var(--gray); font-size: 0.9rem;">AI-Powered Writing Assistant</span>
+                    </div>
+                    <div style="display:flex; gap:0.5rem">
+                         <span class="badge" style="background: #D1FAE5; color: #065F46; padding: 0.25rem 0.5rem; border-radius: 4px;">Beta v1.0</span>
+                    </div>
+                </div>
+                <!-- STEP 1: INPUT FORM -->
+                <div id="step-input" class="app-body">
+                    <div style="max-width: 800px; margin: 0 auto;">
+                        <div class="form-group">
+                            <label class="form-label">eBook Topic / Main Keyword</label>
+                            <input type="text" id="topic" class="form-input" placeholder="e.g. Instagram Marketing, Keto Diet, Remote Work Tools">
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Target Audience</label>
+                                <select id="audience" class="form-select">
+                                    <option value="Beginners">Total Beginners</option>
+                                    <option value="Advanced">Advanced Users</option>
+                                    <option value="Professionals">Business Professionals</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tone of Voice</label>
+                                <select id="tone" class="form-select">
+                                    <option value="Professional">Professional & Authoritative</option>
+                                    <option value="Friendly">Friendly & Encouraging</option>
+                                    <option value="Urgent">Persuasive & Urgent</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Number of Chapters</label>
+                                <select id="chapters" class="form-select">
+                                    <option value="5">5 Chapters (Quick Guide)</option>
+                                    <option value="7">7 Chapters (Standard)</option>
+                                    <option value="10">10 Chapters (Comprehensive)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Affiliate Niche</label>
+                                <select id="niche" class="form-select">
+                                    <option value="Digital Marketing">Digital Marketing / SaaS</option>
+                                    <option value="Health & Fitness">Health & Fitness</option>
+                                    <option value="Personal Finance">Personal Finance</option>
+                                    <option value="Self Improvement">Self Improvement</option>
+                                </select>
+                            </div>
+                        </div>
+                         <div class="form-group">
+                            <label class="form-label">Primary Affiliate Link (Optional)</label>
+                            <input type="url" id="aff-link" class="form-input" placeholder="https://your-affiliate-link.com">
+                            <p style="font-size: 0.8rem; color: var(--gray); margin-top: 0.25rem;">We'll insert this into the Call-To-Action blocks automatically.</p>
+                        </div>
+                        <div style="margin-top: 2rem; border-top: 1px solid #E5E7EB; padding-top: 1.5rem; text-align: right;">
+                            <button onclick="generateBook()" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 1.1rem; padding: 1rem;">
+                                ✨ Generate My eBook
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- STEP 2: LOADING -->
+                <div id="step-loading" class="app-body hidden loading-state">
+                    <div class="spinner"></div>
+                    <h3 style="margin-bottom: 0.5rem; color: var(--dark);">Analyzing Niche...</h3>
+                    <p id="loading-text" style="color: var(--gray);">Conducting keyword research...</p>
+                </div>
+                <!-- STEP 3: OUTPUT -->
+                <div id="step-output" class="app-body hidden" style="height: 100%;">
+                    <div class="output-container">
+                        <!-- EDITOR -->
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h3 style="margin:0;">eBook Preview</h3>
+                                <div style="display:flex; gap:0.5rem;">
+                                     <button class="btn btn-secondary" style="font-size:0.8rem; padding:0.4rem 0.8rem;" onclick="copyToClipboard()">Copy Text</button>
+                                </div>
+                            </div>
+                            <div id="ebook-content" class="preview-pane" contenteditable="true">
+                                <!-- CONTENT GOES HERE -->
+                            </div>
+                        </div>
+                        <!-- SIDEBAR -->
+                        <div class="sidebar-tools">
+                            <button onclick="triggerDownload()" class="btn btn-success" style="width: 100%; justify-content: center;">
+                                📥 Download PDF
+                            </button>
+                            
+                            <div class="tool-card">
+                                <h4>Optimization Score</h4>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="font-weight: 700; font-size: 1.5rem; color: var(--secondary);">94%</span>
+                                    <span style="color: var(--gray); font-size: 0.8rem;">Excellent</span>
+                                </div>
+                                <div style="height: 6px; width: 100%; background: #E5E7EB; border-radius: 3px;">
+                                    <div style="height: 6px; width: 94%; background: var(--secondary); border-radius: 3px;"></div>
+                                </div>
+                            </div>
+                            <div class="tool-card">
+                                <h4>Next Steps</h4>
+                                <ul style="list-style: disc; padding-left: 1.2rem; font-size: 0.9rem; color: #4B5563;">
+                                    <li style="margin-bottom: 0.5rem;">Add your bio on page 2</li>
+                                    <li style="margin-bottom: 0.5rem;">Export as PDF</li>
+                                    <li>Share on SlideShare</li>
+                                </ul>
+                            </div>
+                             <div class="upsell-box">
+                                <p><strong>Want 10x more leads?</strong></p>
+                                <p style="font-size: 0.85rem;">Get our "Super-Affiliate" email sequence templates.</p>
+                                <a href="#" style="font-size: 0.85rem;">Unlock Templates &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- FOOTER -->
+    <footer style="background: white; border-top: 1px solid #E5E7EB; padding: 3rem 0; margin-top: auto;">
+        <div class="container text-center">
+            <p style="color: var(--gray); margin-bottom: 1rem;">&copy; 2025 AffiliateBookGen. All rights reserved.</p>
+            <div style="display: flex; justify-content: center; gap: 1.5rem; color: var(--gray); font-size: 0.9rem;">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Affiliate Disclaimer</a>
+            </div>
+        </div>
+    </footer>
+    <!-- LEAD CAPTURE MODAL -->
+    <div id="lead-modal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div style="margin-bottom: 1.5rem; background: #EEF2FF; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.5rem; margin: 0 auto 1.5rem;">🎁</div>
+            <h2 style="margin-bottom: 0.5rem; font-size: 1.75rem;">Your eBook is Ready!</h2>
+            <p style="color: var(--gray); margin-bottom: 2rem;">Enter your email to download your file plus get our "Top 50 Affiliate Niches" cheat sheet for free.</p>
+            
+            <form onsubmit="handleLeadSubmit(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+                <input type="email" id="user-email" required placeholder="Enter your best email address..." class="form-input" style="text-align: center;">
+                <button type="submit" class="btn btn-primary" style="justify-content: center;">Send Me The eBook</button>
+            </form>
+            
+            <p style="margin-top: 1.5rem; font-size: 0.8rem; color: #9CA3AF;">No spam. Unsubscribe anytime.</p>
+            
+            <div class="trust-badges">
+                <span class="badge">🔒 SSL Secure</span>
+                <span class="badge">⚡ Instant Access</span>
+            </div>
+        </div>
+    </div>
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- NAVIGATION ---
+        function showPage(pageId) {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('generator-page').classList.add('hidden');
+            
+            if (pageId === 'home') {
+                document.getElementById('home-page').classList.remove('hidden');
+            } else {
+                document.getElementById('generator-page').classList.remove('hidden');
+                window.scrollTo(0,0);
+            }
+        }
+        // --- GENERATOR LOGIC ---
+        const templates = {
+            titles: [
+                "The Ultimate Guide to ${topic}",
+                "Mastering ${topic}: A Beginner's Handbook",
+                "Proven Strategies for ${topic} Success",
+                "${topic} Secrets Revealed",
+                "How to Crush It with ${topic} in 2025"
+            ],
+            chapterThemes: {
+                "Digital Marketing": ["Setting the Foundation", "Tools of the Trade", "Traffic Generation Secrets", "Conversion Hacks", "Scaling Up"],
+                "Health & Fitness": ["Understanding the Basics", "Nutrition Myths Busted", "The Workout Plan", "Recovery & Sleep", "Lifestyle Changes"],
+                "Personal Finance": ["Mindset Shift", "Budgeting That Works", "Investment 101", "Passive Income Streams", "Protecting Your Wealth"],
+                "Self Improvement": ["The Power of Habit", "Morning Routines", "Overcoming Procrastination", "Goal Setting Mastery", "Finding Your Purpose"]
+            }
+        };
+        function generateBook() {
+            // Get inputs
+            const topic = document.getElementById('topic').value.trim();
+            const niche = document.getElementById('niche').value;
+            const link = document.getElementById('aff-link').value.trim() || "#";
+            const audience = document.getElementById('audience').value;
+            const tone = document.getElementById('tone').value;
+            const chaptersCount = parseInt(document.getElementById('chapters').value);
+            if (!topic) {
+                alert("Please enter a topic for your eBook.");
+                return;
+            }
+            // Show Loading
+            document.getElementById('step-input').classList.add('hidden');
+            document.getElementById('step-loading').classList.remove('hidden');
+            const loadingText = document.getElementById('loading-text');
+            const messages = ["Analyzing trends...", "Structuring chapters...", "Writing introduction...", "Inserting affiliate hooks...", "Finalizing formatting..."];
+            
+            let i = 0;
+            const interval = setInterval(() => {
+                loadingText.innerText = messages[i];
+                i++;
+                if (i >= messages.length) clearInterval(interval);
+            }, 600);
+            // Simulate AI Delay
+            setTimeout(() => {
+                createContent(topic, niche, link, audience, tone, chaptersCount);
+                document.getElementById('step-loading').classList.add('hidden');
+                document.getElementById('step-output').classList.remove('hidden');
+            }, 3500);
+        }
+        function createContent(topic, niche, link, audience, tone, count) {
+            // Intelligent Template Construction
+            const titleTemplate = templates.titles[Math.floor(Math.random() * templates.titles.length)];
+            const title = titleTemplate.replace("${topic}", topic);
+            
+            // Generate Chapters
+            let chaptersHtml = "";
+            const nicheChapters = templates.chapterThemes[niche] || templates.chapterThemes["Digital Marketing"]; // Fallback
+            
+            for (let c = 1; c <= count; c++) {
+                const chapTitle = nicheChapters[(c-1) % nicheChapters.length] || `Advanced ${topic} Tactics`;
+                
+                chaptersHtml += `
+                    <h2>Chapter ${c}: ${chapTitle}</h2>
+                    <p>When it comes to <strong>${topic}</strong>, understanding ${chapTitle.toLowerCase()} is crucial for any ${audience.toLowerCase() === 'beginners' ? 'beginner starting out' : 'professional looking to scale'}. In this chapter, we dive deep into the core mechanisms that drive results.</p>
+                    <p>Many people fail because they ignore this fundamental step. However, with the right approach—and the right tools—you can fast-track your success.</p>
+                    <ul>
+                        <li>Key takeaway #1 for ${chapTitle}</li>
+                        <li>Common mistake to avoid</li>
+                        <li>Actionable step you can take today</li>
+                    </ul>
+                    <p>For those serious about mastering this, I highly recommend checking out specialized resources that automate this process.</p>
+                    ${ c % 2 === 0 ? `
+                    <div class="cta-box">
+                        <p><strong>💡 Expert Recommendation</strong></p>
+                        <p>Want to implement this faster? Use the top-rated tool in the industry.</p>
+                        <a href="${link}" class="cta-btn">Try This Tool Now &rarr;</a>
+                    </div>` : '' }
+                `;
+            }
+            const content = `
+                <div style="text-align:center; margin-bottom: 4rem; padding-bottom: 2rem; border-bottom: 1px solid #eee;">
+                    <h1 style="font-size: 2.5rem; line-height: 1.2;">${title}</h1>
+                    <p class="subtitle">The Complete Guide for ${audience} | ${new Date().getFullYear()} Edition</p>
+                    <p style="font-size: 0.9rem; color: #888;">Generated by AffiliateBookGen</p>
+                </div>
+                <h2>Introduction</h2>
+                <p>Welcome to the ultimate guide on <strong>${topic}</strong>. If you are looking to understand how to leverage this for your growth, you are in the right place. This eBook is designed specifically for ${audience.toLowerCase()} who want actionable, no-fluff advice.</p>
+                <p>By the end of this guide, you will have a clear roadmap to success.</p>
+                ${chaptersHtml}
+                <h2>Conclusion</h2>
+                <p>Mastering <strong>${topic}</strong> takes time, but with the strategies outlined in this book, you are already ahead of 90% of the competition.</p>
+                <p>Remember, the best time to start was yesterday. The second best time is today.</p>
+                
+                <div class="cta-box" style="background: #ECFDF5; border-color: #10B981;">
+                    <p><strong>🚀 Take The Next Step</strong></p>
+                    <p>Don't just read about it. Get the full system now.</p>
+                    <a href="${link}" class="cta-btn" style="background: #059669;">Get Instant Access &rarr;</a>
+                </div>
+            `;
+            document.getElementById('ebook-content').innerHTML = content;
+        }
+        // --- LEAD CAPTURE & ACTIONS ---
+        function triggerDownload() {
+            // Check local storage for email
+            const email = localStorage.getItem('user_email');
+            
+            if (email) {
+                // Determine format
+                alert("Downloading PDF... (Mock action)");
+                // In a real app, we'd use jsPDF or html2pdf here
+            } else {
+                // Show modal
+                document.getElementById('lead-modal').classList.add('active');
+            }
+        }
+        function closeModal() {
+            document.getElementById('lead-modal').classList.remove('active');
+        }
+        function handleLeadSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('user-email').value;
+            
+            // Save to storage (Mock DB)
+            localStorage.setItem('user_email', email);
+            
+            // Simulate success
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "✓ Sent!";
+            btn.style.background = "#10B981";
+            
+            setTimeout(() => {
+                closeModal();
+                alert(`Thank you! The eBook has been sent to ${email} (and downloaded to your device).`);
+                // Reset button
+                btn.innerText = originalText;
+                btn.style.background = "";
+            }, 1000);
+        }
+        function copyToClipboard() {
+            const content = document.getElementById('ebook-content').innerText;
+            navigator.clipboard.writeText(content).then(() => {
+                alert("eBook content copied to clipboard!");
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
